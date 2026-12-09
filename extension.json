@@ -1,7 +1,7 @@
 {
     "module": "SmartFilter",
     "name": "Smart Filter",
-    "description": "Improves the list view filter bar: filter icon, quick field search, active filter counter, saved filter summaries and editing, auto-apply, and button layout.",
+    "description": "Improves the list view filter bar: filter icon, quick field search, active filter counter, saved filter summaries and editing, auto-apply, and button layout. Source code, documentation and issues: https://github.com/AlexisSantin/espocrm-smart-filter",
     "author": "Alexis SANTIN",
     "bundled": true,
     "acceptableVersions": [
