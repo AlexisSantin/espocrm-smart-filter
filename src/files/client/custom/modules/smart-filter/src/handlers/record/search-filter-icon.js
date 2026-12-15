@@ -19,8 +19,13 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
+import {isEnabled} from 'smart-filter:helpers/options';
+
 const FROM_ICON_CLASS = 'fa-ellipsis-v';
 const TO_ICON_CLASS = 'fa-filter';
+
+/** On the search bar while Smart Filter is on: its styles of EspoCRM's own buttons apply only then. */
+const ON_CLASS = 'smart-filter-on';
 
 export default class SearchFilterIconSetupHandler {
 
@@ -29,6 +34,11 @@ export default class SearchFilterIconSetupHandler {
     }
 
     process() {
+        // Smart Filter off: the filter bar stays as EspoCRM makes it.
+        if (!isEnabled(this.view.getConfig())) {
+            return;
+        }
+
         this.view.on('after:render', () => this.apply());
 
         if (this.view.isRendered()) {
@@ -42,6 +52,8 @@ export default class SearchFilterIconSetupHandler {
         if (!element) {
             return;
         }
+
+        element.classList.add(ON_CLASS);
 
         const icon = element.querySelector('button.add-filter-button > span');
 

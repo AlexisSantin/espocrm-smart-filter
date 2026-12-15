@@ -1,0 +1,19 @@
+{
+    "fields": {
+        "smartFilterAutoApply": {
+            "type": "bool",
+            "view": "smart-filter:views/preferences/fields/bool-option",
+            "tooltip": true
+        },
+        "smartFilterKeepMenuOpen": {
+            "type": "bool",
+            "view": "smart-filter:views/preferences/fields/bool-option",
+            "tooltip": true
+        },
+        "smartFilterFrequentFirst": {
+            "type": "bool",
+            "view": "smart-filter:views/preferences/fields/bool-option",
+            "tooltip": true
+        }
+    }
+}

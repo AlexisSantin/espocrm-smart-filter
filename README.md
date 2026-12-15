@@ -25,7 +25,7 @@ Screenshots were taken on EspoCRM 10.0.3 with the English language (en_US).
 
   ![Counter badge (2 active filters) next to the Save Filter and Reset buttons](docs/screenshots/02-compteur.png)
 
-- **Menu stays open while selecting**: the "Add Field" menu stays open after adding a field, so you can add several in a row. The Enter key adds the first matching field and keeps the typed text.
+- **Menu stays open while selecting** (an [option](#settings)): the "Add Field" menu stays open after adding a field, so you can add several in a row. The Enter key adds the first matching field and keeps the typed text.
 
   ![The menu stays open after adding "Account Name" and "Email"](docs/screenshots/03-menu-ouvert.png)
 
@@ -33,11 +33,11 @@ Screenshots were taken on EspoCRM 10.0.3 with the English language (en_US).
 
   ![Searching "mail" in the filter menu](docs/screenshots/04-recherche-champs.png)
 
-- **Frequently used fields first**: the fields you use most often appear at the top of the menu. These statistics are stored in the browser (localStorage), per entity and per user.
+- **Frequently used fields first** (an [option](#settings)): the fields you use most often appear at the top of the menu. These statistics are stored in the browser (localStorage), per entity and per user, and only while the option is on.
 
   ![The most used fields (Phone, Status) appear at the top of the menu](docs/screenshots/05-champs-frequents.png)
 
-- **Automatic apply**: each change to a filter (value, operator, adding or removing a row, checkbox) runs the search immediately. There is no more "Apply" button to confirm.
+- **Automatic apply** (an [option](#settings)): each change to a filter (value, operator, adding or removing a row, checkbox) runs the search immediately. There is no more "Apply" button to confirm.
 
   ![Filters are applied as soon as they change, without an Apply button](docs/screenshots/06-application-automatique.png)
 
@@ -61,6 +61,37 @@ Screenshots were taken on EspoCRM 10.0.3 with the English language (en_US).
 
   ![Notice "Modified from saved filter « Beta filter »"](docs/screenshots/11-preset-modifiable.png)
 
+## Settings
+
+**Administration → Customization → Smart Filter** turns Smart Filter on or off and sets its options for everyone. For each option, **Users can change it** decides whether users may choose for themselves.
+
+| Option | Default | Users can change it |
+| --- | --- | --- |
+| Apply filters as soon as they change | On | Yes |
+| Keep the field list open after adding a filter | On | Yes |
+| Show the most used fields first | On | Yes |
+
+- **Each user, if allowed.** An option users can change shows in their **Preferences → User Interface**. A user who has not chosen follows the administrator's value, even after the administrator changes it; only a different choice is kept.
+- **Not allowed: the same for everyone.** When **Users can change it** is unticked, the option leaves the Preferences and the administrator's value applies to everyone, whatever they had chosen before.
+- **An option off.** Without automatic apply, EspoCRM's **Apply** button is used; a saved filter that was changed is still flagged once the change is applied. Without the other two, the field list closes after each field and keeps EspoCRM's order.
+- **Smart Filter off.** List filters work as in EspoCRM for everyone, and the options leave the Preferences.
+
+The other improvements (filter icon, counter, field search, Reset and Save Filter buttons, saved filter summary and notice, empty rows ignored) have no option of their own: they follow **Enable Smart Filter**.
+
+The settings are stored under these configuration keys:
+
+| Setting | Key | Default |
+| --- | --- | --- |
+| Enable Smart Filter | `smartFilterEnabled` | `true` |
+| Apply filters as soon as they change | `smartFilterAutoApply` | `true` |
+| Users can change it | `smartFilterAutoApplyUserEditable` | `true` |
+| Keep the field list open after adding a filter | `smartFilterKeepMenuOpen` | `true` |
+| Users can change it | `smartFilterKeepMenuOpenUserEditable` | `true` |
+| Show the most used fields first | `smartFilterFrequentFirst` | `true` |
+| Users can change it | `smartFilterFrequentFirstUserEditable` | `true` |
+
+Upgrading from 1.0 changes nothing for users: every option starts on, as before. Uninstalling removes these settings; the users' own choices stay and apply again after a reinstallation.
+
 ## Technical overview
 
 - The `SmartFilter` module registers handlers through `clientDefs/Global.json` → `viewSetupHandlers` → `record/search`:
@@ -68,7 +99,8 @@ Screenshots were taken on EspoCRM 10.0.3 with the English language (en_US).
   - `smart-filter:handlers/record/search-filter-menu` handles the "Add Field" menu (opening, search, order, Enter key).
   - `smart-filter:handlers/record/search-filter-toolbar` handles the counter, the Reset button, the Save Filter button and the preset summary.
   - `smart-filter:handlers/record/search-filter-state` applies filters as soon as they change, removes empty entries from the search state (except rows still displayed, so they stay readable) and tracks the original preset to detect changes.
-- Styles are in `css/smart-filter.css`, declared through `metadata/app/client.json` → `cssList`. The rule hiding filtered fields (`li.search-hidden`) is added there because some themes (including ModernTheme) do not provide it.
+- Each handler reads the settings and the user's choices through `smart-filter:helpers/options` and leaves the view untouched while Smart Filter is off. The administration page is `smart-filter:views/admin/settings` (`metadata/app/adminPanel.json`, `layouts/Settings/smartFilter.json`), and `smart-filter:handlers/preferences-edit` adds the options users may change to the Preferences.
+- Styles are in `css/smart-filter.css`, declared through `metadata/app/client.json` → `cssList`. The styles of EspoCRM's own filter button apply only under `.smart-filter-on`, set on the search bar while Smart Filter is on. The rule hiding filtered fields (`li.search-hidden`) is added there because some themes (including ModernTheme) do not provide it.
 - Counter labels and its tooltip are in `i18n/<language>/SmartFilter.json` (`labels` category).
 - No EspoCRM core file is modified: views are extended at runtime, which stays compatible with updates.
 
@@ -79,7 +111,7 @@ Screenshots were taken on EspoCRM 10.0.3 with the English language (en_US).
 
 ## Installation
 
-1. Build the package: `npm run extension` (produces `build/smart-filter-1.0.4.zip`).
+1. Build the package: `npm run extension` (produces `build/smart-filter-<version>.zip`).
 2. Install the ZIP from Administration → Extensions in EspoCRM.
 
 ## Development
@@ -89,6 +121,12 @@ Screenshots were taken on EspoCRM 10.0.3 with the English language (en_US).
 - `npm run clear-cache` clears the cache after a metadata change.
 
 ### Tests
+
+The unit tests (settings and Preferences layout) need no instance:
+
+```bash
+npm run test:unit
+```
 
 The end-to-end tests use Playwright and run against a running instance (default `http://localhost:8080`):
 

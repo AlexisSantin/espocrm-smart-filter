@@ -1,0 +1,12 @@
+{
+    "fields": {
+        "smartFilterAutoApply": "Appliquer les filtres dès qu'ils changent",
+        "smartFilterKeepMenuOpen": "Garder la liste des champs ouverte après l'ajout d'un filtre",
+        "smartFilterFrequentFirst": "Afficher en premier les champs les plus utilisés"
+    },
+    "tooltips": {
+        "smartFilterAutoApply": "Chaque modification d'un filtre lance la recherche aussitôt. Désactivé, utilisez le bouton Appliquer. Tant que vous ne le changez pas, ce réglage suit celui de l'administrateur.",
+        "smartFilterKeepMenuOpen": "La liste des champs (bouton de filtre) reste ouverte après l'ajout d'un champ, pour en ajouter plusieurs à la suite. Tant que vous ne le changez pas, ce réglage suit celui de l'administrateur.",
+        "smartFilterFrequentFirst": "Les champs que vous ajoutez le plus souvent passent en haut de la liste des champs. Tant que vous ne le changez pas, ce réglage suit celui de l'administrateur."
+    }
+}

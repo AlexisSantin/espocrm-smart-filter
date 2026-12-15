@@ -1,0 +1,23 @@
+{
+    "labels": {
+        "Smart Filter options": "Options"
+    },
+    "fields": {
+        "smartFilterEnabled": "Activer Smart Filter",
+        "smartFilterAutoApply": "Appliquer les filtres dès qu'ils changent",
+        "smartFilterAutoApplyUserEditable": "Modifiable par les utilisateurs",
+        "smartFilterKeepMenuOpen": "Garder la liste des champs ouverte après l'ajout d'un filtre",
+        "smartFilterKeepMenuOpenUserEditable": "Modifiable par les utilisateurs",
+        "smartFilterFrequentFirst": "Afficher en premier les champs les plus utilisés",
+        "smartFilterFrequentFirstUserEditable": "Modifiable par les utilisateurs"
+    },
+    "tooltips": {
+        "smartFilterEnabled": "Désactivé, les filtres des listes fonctionnent comme dans EspoCRM pour tout le monde, et les options de Smart Filter disparaissent des Préférences des utilisateurs.",
+        "smartFilterAutoApply": "Chaque modification d'un filtre lance la recherche aussitôt. Désactivé, on utilise le bouton Appliquer d'EspoCRM. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "smartFilterAutoApplyUserEditable": "Affiche l'option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n'a rien choisi suit votre valeur, même quand vous la changez. Décoché, votre valeur s'applique à tout le monde.",
+        "smartFilterKeepMenuOpen": "La liste des champs (bouton de filtre) reste ouverte après l'ajout d'un champ, pour en ajouter plusieurs à la suite. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "smartFilterKeepMenuOpenUserEditable": "Affiche l'option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n'a rien choisi suit votre valeur, même quand vous la changez. Décoché, votre valeur s'applique à tout le monde.",
+        "smartFilterFrequentFirst": "Les champs que chaque utilisateur ajoute le plus souvent passent en haut de la liste des champs. Compté dans le navigateur, par utilisateur. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "smartFilterFrequentFirstUserEditable": "Affiche l'option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n'a rien choisi suit votre valeur, même quand vous la changez. Décoché, votre valeur s'applique à tout le monde."
+    }
+}
