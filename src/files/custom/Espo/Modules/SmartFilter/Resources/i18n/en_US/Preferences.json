@@ -1,0 +1,12 @@
+{
+    "fields": {
+        "smartFilterAutoApply": "Apply filters as soon as they change",
+        "smartFilterKeepMenuOpen": "Keep the field list open after adding a filter",
+        "smartFilterFrequentFirst": "Show the most used fields first"
+    },
+    "tooltips": {
+        "smartFilterAutoApply": "Each change to a filter runs the search at once. When off, use the Apply button. Until you change it, this follows the administrator's setting.",
+        "smartFilterKeepMenuOpen": "The list of fields (filter button) stays open after adding a field, to add several in a row. Until you change it, this follows the administrator's setting.",
+        "smartFilterFrequentFirst": "The fields you add most often move to the top of the list of fields. Until you change it, this follows the administrator's setting."
+    }
+}

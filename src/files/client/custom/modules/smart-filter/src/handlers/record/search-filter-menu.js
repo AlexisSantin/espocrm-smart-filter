@@ -19,6 +19,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
+import {FREQUENT_FIRST, KEEP_MENU_OPEN, isEnabled, isOn} from 'smart-filter:helpers/options';
+
 const USAGE_STORAGE_PREFIX = 'smartFilters.fieldUsage';
 const SEARCH_HIDDEN_CLASS = 'search-hidden';
 const EMPTY_ITEM_CLASS = 'smart-filters-empty';
@@ -39,6 +41,19 @@ export default class SearchFilterMenuSetupHandler {
     }
 
     process() {
+        const view = this.view;
+
+        // Smart Filter off: the filter bar stays as EspoCRM makes it.
+        if (!isEnabled(view.getConfig())) {
+            return;
+        }
+
+        /** @private The list of fields stays open after adding a field (an option). */
+        this.keepsMenuOpen = isOn(view.getConfig(), view.getPreferences(), KEEP_MENU_OPEN);
+
+        /** @private The fields used most come first (an option); their use is counted only then. */
+        this.putsFrequentFirst = isOn(view.getConfig(), view.getPreferences(), FREQUENT_FIRST);
+
         this.patchMethods();
 
         this.view.on('after:render', () => this.setup());
@@ -51,15 +66,22 @@ export default class SearchFilterMenuSetupHandler {
     patchMethods() {
         const view = this.view;
 
-        const originalAddFilter = view.addFilter;
-
-        view.addFilter = (name) => {
-            this.recordUsage(name);
-
-            return originalAddFilter.call(view, name);
-        };
-
         view.processFieldFilterQuickSearch = (text) => this.filterFieldItems(text);
+
+        if (this.putsFrequentFirst) {
+            const originalAddFilter = view.addFilter;
+
+            view.addFilter = (name) => {
+                this.recordUsage(name);
+
+                return originalAddFilter.call(view, name);
+            };
+        }
+
+        // Without the option, the list closes after each field, as in EspoCRM.
+        if (!this.keepsMenuOpen) {
+            return;
+        }
 
         const originalAddFirstFieldFilter = view.addFirstFieldFilter;
 
@@ -91,8 +113,14 @@ export default class SearchFilterMenuSetupHandler {
     }
 
     setup() {
-        this.bindRootClick();
-        this.reorderFieldItems();
+        if (this.keepsMenuOpen) {
+            this.bindRootClick();
+        }
+
+        if (this.putsFrequentFirst) {
+            this.reorderFieldItems();
+        }
+
         this.ensureEmptyItem();
 
         const query = this.view.fieldQuickSearchInput?.value ?? '';

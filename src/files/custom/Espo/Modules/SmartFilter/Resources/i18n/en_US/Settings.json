@@ -1,0 +1,23 @@
+{
+    "labels": {
+        "Smart Filter options": "Options"
+    },
+    "fields": {
+        "smartFilterEnabled": "Enable Smart Filter",
+        "smartFilterAutoApply": "Apply filters as soon as they change",
+        "smartFilterAutoApplyUserEditable": "Users can change it",
+        "smartFilterKeepMenuOpen": "Keep the field list open after adding a filter",
+        "smartFilterKeepMenuOpenUserEditable": "Users can change it",
+        "smartFilterFrequentFirst": "Show the most used fields first",
+        "smartFilterFrequentFirstUserEditable": "Users can change it"
+    },
+    "tooltips": {
+        "smartFilterEnabled": "When off, list filters work as in EspoCRM for everyone, and the Smart Filter options leave the users' Preferences.",
+        "smartFilterAutoApply": "Each change to a filter runs the search at once. When off, EspoCRM's Apply button is used. This value applies to every user who has not chosen another one.",
+        "smartFilterAutoApplyUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone.",
+        "smartFilterKeepMenuOpen": "The list of fields (filter button) stays open after adding a field, to add several in a row. This value applies to every user who has not chosen another one.",
+        "smartFilterKeepMenuOpenUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone.",
+        "smartFilterFrequentFirst": "The fields each user adds most often move to the top of the list of fields. Counted in the browser, per user. This value applies to every user who has not chosen another one.",
+        "smartFilterFrequentFirstUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone."
+    }
+}

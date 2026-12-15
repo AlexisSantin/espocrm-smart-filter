@@ -1,0 +1,42 @@
+[
+    {
+        "rows": [
+            [
+                {
+                    "name": "smartFilterEnabled"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "name": "smartFilterOptions",
+        "label": "Smart Filter options",
+        "rows": [
+            [
+                {
+                    "name": "smartFilterAutoApply"
+                },
+                {
+                    "name": "smartFilterAutoApplyUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "smartFilterKeepMenuOpen"
+                },
+                {
+                    "name": "smartFilterKeepMenuOpenUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "smartFilterFrequentFirst"
+                },
+                {
+                    "name": "smartFilterFrequentFirstUserEditable"
+                }
+            ]
+        ]
+    }
+]

@@ -19,7 +19,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
-// Keeps the search state free of empty rows and applies filters as soon as they change.
+import {AUTO_APPLY, isEnabled, isOn} from 'smart-filter:helpers/options';
+
+// Keeps the search state free of empty rows and, if the option is on, applies filters as soon as they change.
 export default class SearchFilterStateSetupHandler {
 
     constructor(view) {
@@ -27,13 +29,25 @@ export default class SearchFilterStateSetupHandler {
     }
 
     process() {
-        this.sourcePreset = this.view.presetName || null;
+        const view = this.view;
+
+        // Smart Filter off: the filter bar stays as EspoCRM makes it.
+        if (!isEnabled(view.getConfig())) {
+            return;
+        }
+
+        /** @private Filters apply as soon as they change (an option); else EspoCRM's Apply button stays. */
+        this.appliesAtOnce = isOn(view.getConfig(), view.getPreferences(), AUTO_APPLY);
+
+        this.sourcePreset = view.presetName || null;
 
         this.patchMethods();
 
         this.removeEmptyFiltersAfterRender();
 
-        this.view.isSearchedWithAdvancedFilter = this.view.hasAdvancedFilter();
+        if (this.appliesAtOnce) {
+            view.isSearchedWithAdvancedFilter = view.hasAdvancedFilter();
+        }
     }
 
     patchMethods() {
@@ -67,15 +81,28 @@ export default class SearchFilterStateSetupHandler {
             return result;
         };
 
-        // Filters are applied as soon as they change, so the Apply and Reset-text strip is never shown.
-        const applyNow = () => {
-            view.search();
-            this.checkSourcePreset();
-            view.hideApplyFiltersButton();
-        };
+        if (this.appliesAtOnce) {
+            // Filters are applied as soon as they change, so the Apply and Reset-text strip is never shown.
+            const applyNow = () => {
+                view.search();
+                this.checkSourcePreset();
+                view.hideApplyFiltersButton();
+            };
 
-        view.showApplyFiltersButton = applyNow;
-        view.showResetFiltersButton = applyNow;
+            view.showApplyFiltersButton = applyNow;
+            view.showResetFiltersButton = applyNow;
+        } else {
+            // With EspoCRM's Apply button, an applied filter is compared with the saved filter it came from.
+            const originalSearch = view.search;
+
+            view.search = (...args) => {
+                const result = originalSearch.apply(view, args);
+
+                this.checkSourcePreset();
+
+                return result;
+            };
+        }
 
         // Core clears presetName when a row is added or removed, so the saved filter is tracked separately.
         ['addFilter', 'removeFilter'].forEach(methodName => {

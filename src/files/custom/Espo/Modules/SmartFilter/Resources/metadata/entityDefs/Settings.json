@@ -1,0 +1,39 @@
+{
+    "fields": {
+        "smartFilterEnabled": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "smartFilterAutoApply": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "smartFilterAutoApplyUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "smartFilterKeepMenuOpen": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "smartFilterKeepMenuOpenUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "smartFilterFrequentFirst": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "smartFilterFrequentFirstUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        }
+    }
+}

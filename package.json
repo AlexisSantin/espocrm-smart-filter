@@ -1,6 +1,6 @@
 {
   "name": "espocrm-ext-smart-filter",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Improvements for EspoCRM list view filters",
   "scripts": {
     "copy": "node build --copy",
@@ -10,7 +10,8 @@
     "clear-cache": "docker compose -f ../compose.yaml exec -T web php clear_cache.php",
     "rebuild": "node build --rebuild",
     "all": "node build --all",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:unit": "node --test tests/unit/*.test.js"
   },
   "type": "module",
   "author": "Alexis SANTIN",

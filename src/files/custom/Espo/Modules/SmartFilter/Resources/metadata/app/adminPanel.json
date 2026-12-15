@@ -1,0 +1,14 @@
+{
+    "customization": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/smartFilter",
+                "label": "Smart Filter",
+                "iconClass": "fas fa-filter",
+                "description": "smartFilter",
+                "recordView": "smart-filter:views/admin/settings"
+            }
+        ]
+    }
+}

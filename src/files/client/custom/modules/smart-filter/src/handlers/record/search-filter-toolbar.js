@@ -19,6 +19,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
+import {isEnabled} from 'smart-filter:helpers/options';
+
 const COUNTER_CLASS = 'smart-filters-counter';
 const SAVE_BUTTON_CLASS = 'smart-filters-save';
 const RESET_LABEL_CLASS = 'smart-filters-reset-label';
@@ -61,6 +63,11 @@ export default class SearchFilterToolbarSetupHandler {
 
     process() {
         const view = this.view;
+
+        // Smart Filter off: the filter bar stays as EspoCRM makes it.
+        if (!isEnabled(view.getConfig())) {
+            return;
+        }
 
         const refresh = () => this.refresh();
 
