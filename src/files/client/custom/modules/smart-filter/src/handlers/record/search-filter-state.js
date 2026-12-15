@@ -105,17 +105,21 @@ export default class SearchFilterStateSetupHandler {
         }
 
         // Core clears presetName when a row is added or removed, so the saved filter is tracked separately.
-        ['addFilter', 'removeFilter'].forEach(methodName => {
-            const originalMethod = view[methodName];
+        // With EspoCRM's Apply button, the comparison waits for the search (see above): a condition removed
+        // and put back before applying leaves the saved filter as it was.
+        if (this.appliesAtOnce) {
+            ['addFilter', 'removeFilter'].forEach(methodName => {
+                const originalMethod = view[methodName];
 
-            view[methodName] = (...args) => {
-                const result = originalMethod.apply(view, args);
+                view[methodName] = (...args) => {
+                    const result = originalMethod.apply(view, args);
 
-                this.checkSourcePreset();
+                    this.checkSourcePreset();
 
-                return result;
-            };
-        });
+                    return result;
+                };
+            });
+        }
 
         ['selectPreset', 'savePreset', 'removePreset'].forEach(methodName => {
             const originalMethod = view[methodName];
